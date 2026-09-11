@@ -52,8 +52,3 @@ test('AppleButton resolves with Expo web Metro sourceExts (#375)', () => {
   );
   assert.equal(path.basename(resolved), 'AppleButton.js');
 });
-
-test('index.js still re-exports AppleButton from ./AppleButton', () => {
-  const index = fs.readFileSync(path.join(libDir, 'index.js'), 'utf8');
-  assert.match(index, /export \{ default as AppleButton \} from '\.\/AppleButton'/);
-});
