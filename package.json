@@ -10,6 +10,7 @@
     "postinstallDev": "yarn build && yarn tsc:compile",
     "tsc:compile": "tsc --noEmit",
     "lint": "eslint lib/",
+    "test": "node --test enum-export-test.mjs",
     "build": "genversion --semi lib/version.js --verbose",
     "build:all": "yarn build:clean && yarn build && yarn example:build:android && yarn example:build:ios",
     "build:clean": "rimraf ios/build android/build example/android/app/build example/ios/build example-old/macos/build example-old/visionos/build",

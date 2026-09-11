@@ -1,5 +1,18 @@
 import React from 'react';
-import { appleAuth, appleAuthAndroid, AppleButton} from '.';
+import {
+  appleAuth,
+  appleAuthAndroid,
+  AppleButton,
+  AppleButtonStyle,
+  AppleButtonType,
+  AppleCredentialState,
+  AppleError,
+  AppleRealUserStatus,
+  AppleRequestOperation,
+  AppleRequestScope,
+  AndroidResponseType,
+  AndroidScope,
+} from '.';
 import { View } from 'react-native';
 
 /**
@@ -42,6 +55,11 @@ async function onAppleButtonPress() {
   console.log(responseObject.realUserStatus == appleAuth.UserStatus.UNSUPPORTED);
   console.log(responseObject.state);
   console.log(responseObject.user);
+  console.log(AppleError.FAILED);
+  console.log(AppleRequestOperation.LOGIN);
+  console.log(AppleRequestScope.EMAIL);
+  console.log(AppleRealUserStatus.LIKELY_REAL);
+  console.log(AppleCredentialState.AUTHORIZED);
 }
 
 /**
@@ -53,8 +71,8 @@ async function onAppleButtonPressAndroid() {
     appleAuthAndroid.configure({
       clientId: 'Client id',
       redirectUri: 'https://example.com/auth/callback',
-      responseType: appleAuthAndroid.ResponseType.ALL,
-      scope: appleAuthAndroid.Scope.ALL,
+      responseType: AndroidResponseType.ALL,
+      scope: AndroidScope.ALL,
       nonce: 'Random nonce value, will be SHA256 hashed before sending to Apple',
       state: 'State',
     });
@@ -92,8 +110,8 @@ function App() {
     <View>
       <AppleButton
         cornerRadius={5}
-        buttonStyle={AppleButton.Style.BLACK}
-        buttonType={AppleButton.Type.SIGN_IN}
+        buttonStyle={AppleButtonStyle.BLACK}
+        buttonType={AppleButtonType.SIGN_IN}
         onPress={() => onAppleButtonPress()}
       />
       {appleAuthAndroid.isSupported && (

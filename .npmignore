@@ -79,4 +79,5 @@ docs
 .prettierrc
 tsconfig.json
 type-test.tsx
+enum-export-test.mjs
 typedocs
