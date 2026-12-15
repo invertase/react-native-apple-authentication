@@ -45,6 +45,12 @@ yarn add @invertase/react-native-apple-authentication
 
 You will not have to manually link this module as it supports React Native auto-linking.
 
+### Swift Package Manager
+
+The package ships a `Package.swift`, so apps that use React Native's Swift Package Manager integration (tested on React Native 0.88.1) link it without CocoaPods.
+
+Swift Package Manager support covers iOS only.
+
 ### Expo usage
 
 To enable the Sign In with Apple capability in your app, Apple requires
